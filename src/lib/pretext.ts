@@ -2,10 +2,7 @@
 // Falls back to canvas.measureText if pretext isn't available at runtime
 // so the app remains runnable even before `npm install`.
 let pretextLib: any = null;
-try {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  pretextLib = await import('pretext').catch(() => null);
-} catch { /* ignore */ }
+import('pretext').then((m) => { pretextLib = m; }).catch(() => { pretextLib = null; });
 
 export interface MeasureOpts {
   font?: string;       // CSS font shorthand
